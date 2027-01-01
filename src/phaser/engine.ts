@@ -542,7 +542,7 @@ class MenuScene extends Phaser.Scene {
   }
   create() {
     addImages(this);
-    const bg = this.add.image(640, 360, "title").setDisplaySize(1280, 720);
+    const bg = this.add.image(640, 360, "kitchen").setDisplaySize(1280, 720);
     this.tweens.add({ targets: bg, scaleX: bg.scaleX * 1.06, scaleY: bg.scaleY * 1.06, yoyo: true, repeat: -1, duration: 9000, ease: "Sine.inOut" });
     canvasTex(this, "slice", 100, 100, (c) => {
       const p = new Path2D("M12 20 Q50 0 88 20 L50 94 Z");
@@ -564,10 +564,8 @@ class MenuScene extends Phaser.Scene {
       this.tweens.add({ targets: s, y: -80, angle: s.angle + (i % 2 ? 360 : -360), duration: 11000 + (i % 5) * 2600, delay: i * 800, repeat: -1 });
     }
     this.add.particles(0, 0, "dot", { x: { min: 700, max: 1200 }, y: { min: 40, max: 500 }, lifespan: 5000, speed: { min: 4, max: 18 }, scale: { min: 0.15, max: 0.45 }, alpha: { start: 0.8, end: 0 }, frequency: 160 });
-    this.bob = new Actor(this, "bob", 1420, 712, 0.55);
-    this.bob.pizza = true;
-    this.bob.face = "smug";
-    this.bob.img.setInteractive({ useHandCursor: true });
+    this.bob = new Actor(this, "detective", 1420, 712, 0.55);
+    this.bob.face = "neutral";
     this.dir = -1;
   }
   poke(x: number, y: number) {
