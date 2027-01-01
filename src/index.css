@@ -1,0 +1,91 @@
+@import "tailwindcss";
+@import "@fontsource/fredoka/latin-400.css";
+@import "@fontsource/fredoka/latin-600.css";
+@import "@fontsource/luckiest-guy/latin-400.css";
+
+@theme {
+  --font-body: "Fredoka", "Trebuchet MS", sans-serif;
+  --font-title: "Luckiest Guy", "Fredoka", cursive;
+}
+
+html, body, #root {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  background: #120b1c;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+body { font-family: var(--font-body); color: #3a1d0c; }
+.phaser-holder canvas { display: block; width: 1280px !important; height: 720px !important; }
+textarea { user-select: text; -webkit-user-select: text; }
+
+@layer components {
+.wood {
+  position: relative;
+  border: 4px solid #3a1d0c;
+  border-radius: 20px;
+  background: repeating-linear-gradient(177deg, transparent 0 9px, rgba(90, 40, 5, 0.13) 9px 11px), linear-gradient(#e9a45a, #b76a2b);
+  box-shadow: inset 0 3px 0 #ffd092, inset 0 -6px 0 #8a4716, 0 7px 0 #3a1d0c, 0 12px 18px rgba(0, 0, 0, 0.45);
+  color: #fff8e6;
+  text-shadow: 0 2px 0 #3a1d0c, 1px 0 0 #3a1d0c, -1px 0 0 #3a1d0c;
+  font-family: var(--font-title);
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: transform 0.12s, filter 0.12s;
+}
+.wood:hover { transform: translateY(-3px) rotate(-1deg); filter: brightness(1.12); }
+.wood:active { transform: translateY(4px); }
+.wood.red { background: linear-gradient(#f06a55, #b92e25); box-shadow: inset 0 3px 0 #ffb0a0, inset 0 -6px 0 #86190f, 0 7px 0 #3a1d0c, 0 12px 18px rgba(0, 0, 0, 0.45); }
+.wood.green { background: linear-gradient(#8fd15a, #4d8f2c); box-shadow: inset 0 3px 0 #cdf5a8, inset 0 -6px 0 #336318, 0 7px 0 #3a1d0c, 0 12px 18px rgba(0, 0, 0, 0.45); }
+.wood.dim { filter: grayscale(0.85) brightness(0.75); }
+
+.paper {
+  border: 5px solid #3a1d0c;
+  border-radius: 24px;
+  background: radial-gradient(circle at 30% 20%, #fffbe9, #f6e2b4 80%, #e6c98e);
+  box-shadow: 0 0 0 8px #9a5a26, 0 0 0 12px #3a1d0c, 0 30px 60px rgba(0, 0, 0, 0.6);
+}
+.card {
+  border: 3px solid #3a1d0c;
+  border-radius: 16px;
+  background: #fffaf0;
+  box-shadow: 0 5px 0 rgba(58, 29, 12, 0.35);
+}
+.choice {
+  border: 3px solid #3a1d0c;
+  border-radius: 14px;
+  background: #fff3d6;
+  box-shadow: 0 4px 0 #3a1d0c;
+  cursor: pointer;
+  transition: transform 0.1s, background 0.1s;
+}
+.choice:hover { background: #ffe08a; transform: translateX(6px); }
+.title-text {
+  font-family: var(--font-title);
+  -webkit-text-stroke: 10px #3a1d0c;
+  paint-order: stroke fill;
+}
+
+}
+
+@keyframes pop { 0% { transform: scale(0.6); opacity: 0; } 70% { transform: scale(1.05); opacity: 1; } 100% { transform: scale(1); } }
+@keyframes rise { from { transform: translateY(60px); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes slidein { from { transform: translateX(-420px) rotate(-6deg); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes bobble { 0%, 100% { transform: translateY(0) rotate(-2deg); } 50% { transform: translateY(-12px) rotate(2deg); } }
+@keyframes shake { 0%, 100% { transform: translateX(0); } 20%, 60% { transform: translateX(-14px); } 40%, 80% { transform: translateX(14px); } }
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes fall { from { transform: translateY(-80px) rotate(0); } to { transform: translateY(800px) rotate(720deg); } }
+@keyframes banner { 0% { transform: translateX(-1300px); } 14%, 82% { transform: translateX(0); } 100% { transform: translateX(1300px); } }
+@keyframes fadein { from { opacity: 0; } to { opacity: 1; } }
+@keyframes zoomslow { from { transform: scale(1.25); } to { transform: scale(1); } }
+@keyframes stamp { 0% { transform: scale(4) rotate(-30deg); opacity: 0; } 100% { transform: scale(1) rotate(-12deg); opacity: 1; } }
+.anim-pop { animation: pop 0.35s ease-out both; }
+.anim-rise { animation: rise 0.35s ease-out both; }
+.anim-slide { animation: slidein 0.5s cubic-bezier(0.2, 1.4, 0.4, 1) both; }
+.anim-bobble { animation: bobble 3.2s ease-in-out infinite; }
+.anim-shake { animation: shake 0.45s ease-in-out; }
+.anim-fade { animation: fadein 0.5s both; }
+.scroll { overflow-y: auto; touch-action: pan-y; scrollbar-width: thin; scrollbar-color: #9a5a26 transparent; }
